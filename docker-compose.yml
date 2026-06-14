@@ -13,9 +13,9 @@ services:
       - PGID=1000
       - TZ=America/Los_Angeles
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /docker/appdata/radarr:/config
-      - /data:/data
+      - /media/SSD-500GB/etc/localtime:/etc/localtime:ro
+      - /media/SSD-500GB/docker/appdata/radarr:/config
+      - /media/SSD-500GB/data:/data
   sonarr:
     container_name: sonarr
     hostname: sonarr.internal
@@ -30,9 +30,9 @@ services:
       - PGID=1000
       - TZ=America/Los_Angeles
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /docker/appdata/sonarr:/config
-      - /data:/data
+      - /media/SSD-500GB/etc/localtime:/etc/localtime:ro
+      - /media/SSD-500GB/docker/appdata/sonarr:/config
+      - /media/SSD-500GB/data:/data
   sabnzbd:
     container_name: sabnzbd
     hostname: sabnzbd.internal
@@ -48,9 +48,9 @@ services:
       - PGID=1000
       - TZ=America/Los_Angeles
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - /docker/appdata/sabnzbd:/config
-      - /data/usenet:/data/usenet:rw
+      - /media/SSD-500GB/etc/localtime:/etc/localtime:ro
+      - /media/SSD-500GB/docker/appdata/sabnzbd:/config
+      - /media/SSD-500GB/data/usenet:/data/usenet:rw
   plex:
     image: lscr.io/linuxserver/plex:latest
     container_name: plex
@@ -61,6 +61,6 @@ services:
       - TZ=America/Los_Angeles
       - VERSION=docker
     volumes:
-      - /mnt/storage/docker-config/plex:/config
-      - /mnt/storage/data/media:/data/media
+      - /media/SSD-500GB/docker-config/plex:/config
+      - /media/SSD-500GB/data/media:/data/media
     restart: unless-stopped
