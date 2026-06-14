@@ -8,12 +8,15 @@ services:
       driver: json-file
     ports:
       - 7878:7878
+    dns:
+      - 1.1.1.1
+      - 1.0.0.1
     environment:
       - PUID=1000
       - PGID=1000
       - TZ=America/Los_Angeles
     volumes:
-      - /media/SSD-500GB/etc/localtime:/etc/localtime:ro
+      - /etc/localtime:/etc/localtime:ro
       - /media/SSD-500GB/docker/appdata/radarr:/config
       - /media/SSD-500GB/data:/data
   sonarr:
@@ -30,7 +33,7 @@ services:
       - PGID=1000
       - TZ=America/Los_Angeles
     volumes:
-      - /media/SSD-500GB/etc/localtime:/etc/localtime:ro
+      - /etc/localtime:/etc/localtime:ro
       - /media/SSD-500GB/docker/appdata/sonarr:/config
       - /media/SSD-500GB/data:/data
   sabnzbd:
@@ -48,9 +51,9 @@ services:
       - PGID=1000
       - TZ=America/Los_Angeles
     volumes:
-      - /media/SSD-500GB/etc/localtime:/etc/localtime:ro
+      - /etc/localtime:/etc/localtime:ro
       - /media/SSD-500GB/docker/appdata/sabnzbd:/config
-      - /media/SSD-500GB/data/usenet:/data/usenet:rw
+      - /media/SSD-500GB/data:/data:rw
   plex:
     image: lscr.io/linuxserver/plex:latest
     container_name: plex
